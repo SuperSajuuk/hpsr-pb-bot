@@ -29,19 +29,19 @@ LEADERBOARD_DATA = {
 		"any": {
 			"variables": [
 				{"name": "console", "default": True, "var_id": "kn0vxg0l", "value_id": "5lm72p0l"},
-				{"name": "emulator", "var_id": "kn0vxg0l", "value_id": "21dpz841"}
+				{"name": "emulator", "var_id": "kn0vxg0l", "value_id": "81w6796l"}
 			]
 		},
 		"100": {
 			"variables": [
 				{"name": "console", "default": True, "var_id": "kn0vxg0l", "value_id": "5lm72p0l"},
-				{"name": "emulator", "var_id": "kn0vxg0l", "value_id": "21dpz841"}
+				{"name": "emulator", "var_id": "kn0vxg0l", "value_id": "81w6796l"}
 			]
 		},
 		"nms": {
 			"variables": [
 				{"name": "console", "default": True, "var_id": "kn0vxg0l", "value_id": "5lm72p0l"},
-				{"name": "emulator", "var_id": "kn0vxg0l", "value_id": "21dpz841"}
+				{"name": "emulator", "var_id": "kn0vxg0l", "value_id": "81w6796l"}
 			]
 		}
 	},
