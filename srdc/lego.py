@@ -18,11 +18,12 @@ from utils.exceptions import InvalidGame, InvalidCategory, InvalidPlatform, Miss
 # API for a LEGO Games run submission. This is
 # used by !run only.
 class LEGONormalRun:
-	def __init__(self, api, game_map, md_aliases, lb_config, utils):
+	def __init__(self, api, game_map, md_aliases, lb_config, wr, utils):
 		self.api = api
 		self.game_map = game_map
 		self.md_aliases = md_aliases
 		self.lb_config = lb_config
+		self.wr = wr
 		self.utils = utils
 
 	def process_lego_main_board(self, game: str, board_name: str, sub_category_board: str, player: str, flags: dict):
@@ -90,7 +91,9 @@ class LEGONormalRun:
 			raise InvalidCategory("The category name provided cannot be found on the SRDC game board.")
 
 		# Find the run (check if place_num is set)
-		if flags["place_num"] > 0:
+		if flags["world_record"]:
+			run = self.wr.lookup_world_record_run(game_id, category_id, var_filters)
+		elif flags["place_num"] > 0:
 			run = self.utils.find_run_at_position(game_id, category_id, flags["place_num"], var_filters)
 		else:
 			run = self.lookup_lego_run(game_id, category_id, player, var_filters)

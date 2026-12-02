@@ -17,10 +17,11 @@ import srcomapi.datatypes as dt
 # API for a Multirun submission.
 # This is used by !run only.
 class MultiRun:
-	def __init__(self, api, game_map, lb_config, utils):
+	def __init__(self, api, game_map, lb_config, wr, utils):
 		self.api = api
 		self.game_map = game_map
 		self.lb_config = lb_config
+		self.wr = wr
 		self.utils = utils
 
 	def process_multi_run(self, base_game: str, mr_board: str, mr_category_board: str, player: str, flags: dict) -> (SpeedRun | None, str | None):

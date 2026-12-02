@@ -96,6 +96,7 @@ lg = lego.LEGONormalRun(
 	game_map=games.LEGO_GAME_MAP,
 	md_aliases=config.METADATA_ALIASES,
 	lb_config=lb_config.LEADERBOARD_CONFIG,
+	wr=world,
 	utils=utils
 )
 cat_ext = ce_run.CategoryExtension(
@@ -103,6 +104,7 @@ cat_ext = ce_run.CategoryExtension(
 	game_map=games.CE_GAME_MAP,
 	md_aliases=config.METADATA_ALIASES,
 	lb_config=lb_config.LEADERBOARD_CONFIG,
+	wr=world,
 	utils=utils
 )
 cust_con = cc_run.CustomContent(
@@ -110,12 +112,14 @@ cust_con = cc_run.CustomContent(
 	game_map=games.CC_GAME_MAP,
 	md_aliases=config.METADATA_ALIASES,
 	lb_config=lb_config.LEADERBOARD_CONFIG,
+	wr=world,
 	utils=utils
 )
 multirun = multi.MultiRun(
 	api=api,
 	game_map=games.MR_GAME_MAP,
 	lb_config=lb_config.LEADERBOARD_CONFIG,
+	wr=world,
 	utils=utils
 )
 per_best = pb.PersonalBest(

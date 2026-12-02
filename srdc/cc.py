@@ -16,11 +16,12 @@ import srcomapi.datatypes as dt
 # API for a category extension run submission.
 # This is used by !run only.
 class CustomContent:
-	def __init__(self, api, game_map, md_aliases, lb_config, utils):
+	def __init__(self, api, game_map, md_aliases, lb_config, wr, utils):
 		self.api = api
 		self.game_map = game_map
 		self.md_aliases = md_aliases
 		self.lb_config = lb_config
+		self.wr = wr
 		self.utils = utils
 
 	def process_custom_content(self, base_game: str, cc_top_board: str, cc_category_board: str, player: str, flags: dict) -> (SpeedRun | None, str | None):
@@ -110,7 +111,9 @@ class CustomContent:
 			raise InvalidCategory("CE category not found in category extension game.")
 
 		# Check if place_num was set.
-		if flags["place_num"] > 0:
+		if flags["world_record"]:
+			run = self.wr.lookup_world_record_run(game_id, category_id, var_filters)
+		elif flags["place_num"] > 0:
 			run = self.utils.find_run_at_position(game_id, category_id, flags["place_num"], var_filters)
 		else:
 			run = self.lookup_cc_run(game_id, category_id, player, var_filters)

@@ -16,11 +16,12 @@ import srcomapi.datatypes as dt
 # API for a category extension run submission.
 # This is used by !run only.
 class CategoryExtension:
-	def __init__(self, api, game_map, md_aliases, lb_config, utils):
+	def __init__(self, api, game_map, md_aliases, lb_config, wr, utils):
 		self.api = api
 		self.game_map = game_map
 		self.md_aliases = md_aliases
 		self.lb_config = lb_config
+		self.wr = wr
 		self.utils = utils
 
 	def process_category_extension(self, base_game: str, ce_top_board: str, ce_category_board: str, player: str, flags: dict) -> (SpeedRun | None, str | None):
